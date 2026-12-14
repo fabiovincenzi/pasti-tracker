@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151613" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pasti">
+  <title>Pasti</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <!-- OGGI -->
+    <section class="view" id="view-day" aria-labelledby="day-title">
+      <header class="day-header">
+        <button class="icon-btn" id="day-prev" aria-label="Giorno precedente">‹</button>
+        <div class="day-heading">
+          <h1 id="day-title">Oggi</h1>
+          <p id="day-subtitle"></p>
+        </div>
+        <button class="icon-btn" id="day-next" aria-label="Giorno successivo">›</button>
+      </header>
+
+      <div class="meals">
+        <article class="meal" data-meal="pranzo">
+          <h2><span aria-hidden="true">☀️</span> Pranzo</h2>
+          <div class="choices">
+            <button class="choice" data-value="carne"><span class="emoji" aria-hidden="true">🥩</span>Carne</button>
+            <button class="choice" data-value="nocarne"><span class="emoji" aria-hidden="true">🥦</span>Senza carne</button>
+          </div>
+        </article>
+        <article class="meal" data-meal="cena">
+          <h2><span aria-hidden="true">🌙</span> Cena</h2>
+          <div class="choices">
+            <button class="choice" data-value="carne"><span class="emoji" aria-hidden="true">🥩</span>Carne</button>
+            <button class="choice" data-value="nocarne"><span class="emoji" aria-hidden="true">🥦</span>Senza carne</button>
+          </div>
+        </article>
+      </div>
+
+      <button class="link-btn" id="back-today" hidden>Torna a oggi</button>
+
+      <section class="card week-card">
+        <div class="card-head">
+          <h3 id="week-title">Questa settimana</h3>
+          <span class="muted" id="week-summary"></span>
+        </div>
+        <div class="week-strip" id="week-strip"></div>
+      </section>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section class="view" id="view-calendar" hidden aria-labelledby="cal-title">
+      <header class="day-header">
+        <button class="icon-btn" id="cal-prev" aria-label="Mese precedente">‹</button>
+        <div class="day-heading">
+          <h1 id="cal-title"></h1>
+          <p id="cal-subtitle"></p>
+        </div>
+        <button class="icon-btn" id="cal-next" aria-label="Mese successivo">›</button>
+      </header>
+
+      <div class="card">
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="legend">
+          <span><i class="dot carne"></i>Carne</span>
+          <span><i class="dot nocarne"></i>Senza carne</span>
+          <span><i class="dot vuoto"></i>Non segnato</span>
+        </div>
+        <p class="hint">Barra sopra = pranzo, barra sotto = cena. Tocca un giorno per modificarlo.</p>
+      </div>
+    </section>
+
+    <!-- STATISTICHE -->
+    <section class="view" id="view-stats" hidden aria-labelledby="stats-title">
+      <header class="page-header">
+        <h1 id="stats-title">Statistiche</h1>
+      </header>
+
+      <div class="stat-grid" id="stat-periods"></div>
+
+      <section class="card">
+        <div class="card-head"><h3>Serie senza carne</h3></div>
+        <div class="streaks">
+          <div><strong id="streak-current">0</strong><span>pasti di fila ora</span></div>
+          <div><strong id="streak-best">0</strong><span>record</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>Ultime 8 settimane</h3><span class="muted">pasti senza carne</span></div>
+        <div class="bars" id="week-bars"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>Pranzo e cena</h3><span class="muted">ultimi 30 giorni</span></div>
+        <div id="meal-split"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>Dati</h3></div>
+        <p class="hint">I dati restano solo su questo telefono. Ogni tanto esporta un backup.</p>
+        <div class="data-actions">
+          <button class="btn" id="export-btn">Esporta backup</button>
+          <button class="btn" id="import-btn">Importa backup</button>
+          <button class="btn danger" id="reset-btn">Cancella tutti i dati</button>
+        </div>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </section>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sezioni">
+    <button class="tab active" data-view="day" aria-current="page"><span aria-hidden="true">🍽️</span>Oggi</button>
+    <button class="tab" data-view="calendar"><span aria-hidden="true">📅</span>Calendario</button>
+    <button class="tab" data-view="stats"><span aria-hidden="true">📊</span>Statistiche</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
